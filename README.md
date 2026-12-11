@@ -1,10 +1,8 @@
 <div align="center">
 
-# MAARE
+# Multi-Aspect Affective Representation Enhancement for Low-Shot Single-Source Domain Generalization in Visual Emotion Recognition
 
 ### CLIP-Based Multimodal Affective Understanding and Cross-Domain Recognition
-
-**Multi-Aspect Affective Representation Enhancement for Low-Shot Single-Source Domain Generalization in Visual Emotion Recognition**
 
 **AAAI 2027**
 
