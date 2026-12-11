@@ -6,10 +6,6 @@
 
 **AAAI 2027**
 
-Tingxun Liu, Wei Song<sup>*</sup>, Yanling Du
-
-College of Information Technology, Shanghai Ocean University
-
 <sup>*</sup>Corresponding author
 
 [![Paper](https://img.shields.io/badge/AAAI_2027-Paper-4B6CB7)](MAARE_AAAI2027.pdf)
