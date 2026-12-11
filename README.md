@@ -198,48 +198,6 @@ All values below are five-target mean accuracies under 5-shot supervision, repro
 
 *Combining aspect representation constraints with routing regularization yields the strongest result on both evaluated targets. Figure 5.*
 
-## Representation Analysis
-
-<p align="center">
-  <img src="assets/maare/feature_visualization.png" alt="Cross-domain t-SNE visualization before and after MAARE enhancement for EmoSet and SER30K" width="820">
-</p>
-
-*Cross-domain t-SNE visualization for EmoSet to SER30K. Left: original CLIP features. Right: MAARE's multi-aspect fused features. Blue and red indicate source and target samples. The enhanced features show greater source-target overlap in this two-dimensional projection. Figure 6 of the paper.*
-
-The paper also measures source-target discrepancies in CLIP feature space. These measurements help contextualize the strong results on SER30K and Abstract, which exhibit larger discrepancies than EmotionROI and ArtPhoto in the evaluated comparisons.
-
-| Transfer pair | MMD squared | CLIP-FID | Proxy A-distance |
-| :--- | ---: | ---: | ---: |
-| E to R | 0.1068 | 15.7095 | 1.4380 |
-| E to A | 0.2164 | 27.3508 | 1.8264 |
-| E to S | 0.6665 | 58.8522 | 1.9916 |
-| E to P | 0.7962 | 68.0726 | 1.9762 |
-
-*Table 4 of the paper. Smaller values indicate smaller feature-distribution discrepancies.*
-
-## Reproducibility
-
-The following settings summarize the experimental configuration reported in the paper.
-
-| Item | Configuration |
-| :--- | :--- |
-| Backbone | Pretrained CLIP ViT-B/32 |
-| CLIP image and text encoders | Frozen |
-| Trainable components | Prompt parameters, AMDRE, ESS, and auxiliary heads |
-| Source supervision | 1 or 5 labeled images per class |
-| Optimizer | AdamW |
-| Epochs | 20 |
-| Batch size | 8 |
-| Random seeds | 42, 43, 44, 45, 46 |
-| Prompt context length | 4 |
-| Prompt learning rate | 0.0015 |
-| Projection and cross-attention learning rate | 0.001 |
-| Weight decay | 0.0001 |
-| Affective aspects | 6 |
-| Queries per aspect | 4 semantic queries + 1 free query |
-| Auxiliary Top-k | 2; all 6 experts retained for prediction |
-| Hardware used in the paper | NVIDIA TITAN RTX, 24 GB |
-
 **Evaluation protocol.** Harmonize each dataset to the six emotion categories, sample the source-domain training images for each seed, and train using source-domain data alone. Apply the trained model directly to each target domain and report the mean accuracy over five runs. Keep the six-target main average and the five-target ablation average separate.
 
 **Inference.** Encode the image, extract the six aspect representations, apply dense input-dependent expert weighting, and fuse the expert tokens with the global CLIP token. Compare the enhanced image feature with generic emotion-category text features using cosine similarity. The auxiliary ATPL branch is removed for inference.
@@ -248,14 +206,6 @@ The following settings summarize the experimental configuration reported in the 
 
 If you find this work useful, please cite our paper:
 
-```bibtex
-@inproceedings{liu2027maare,
-  title     = {Multi-Aspect Affective Representation Enhancement for Low-Shot Single-Source Domain Generalization in Visual Emotion Recognition},
-  author    = {Liu, Tingxun and Song, Wei and Du, Yanling},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
-}
-```
 
 For the extended version:
 
@@ -268,8 +218,3 @@ For the extended version:
 }
 ```
 
-## Contact
-
-- **Tingxun Liu:** [m250752229@st.shou.edu.cn](mailto:m250752229@st.shou.edu.cn)
-- **Wei Song (corresponding author):** [wsong@shou.edu.cn](mailto:wsong@shou.edu.cn)
-- **Yanling Du:** [yldu@shou.edu.cn](mailto:yldu@shou.edu.cn)
