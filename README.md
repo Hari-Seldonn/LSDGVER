@@ -6,7 +6,6 @@
 
 **AAAI 2027**
 
-<sup>*</sup>Corresponding author
 
 [![Paper](https://img.shields.io/badge/AAAI_2027-Paper-4B6CB7)](MAARE_AAAI2027.pdf)
 [![arXiv](https://img.shields.io/badge/arXiv-2612.14688-B31B1B)](https://arxiv.org/abs/2612.14688)
